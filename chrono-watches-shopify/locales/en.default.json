@@ -1,0 +1,38 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "quick_add": "Quick Add",
+      "sold_out": "Sold Out",
+      "on_sale": "Sale",
+      "new": "New",
+      "from_price": "From {{ price }}",
+      "view_details": "View Details"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products match your filters.",
+      "clear_all": "Clear all",
+      "filter": "Filter",
+      "sort": "Sort",
+      "showing_results": "Showing {{ count }} of {{ total }} products",
+      "load_more": "Load More"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      }
+    }
+  }
+}

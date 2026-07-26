@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ZEUS Watches — Premium Timepieces</title>
+  <meta name="description" content="Discover premium watches at ZEUS. Authentic luxury timepieces, best prices guaranteed. Shop Rolex, Omega, Seiko, Casio and more.">
+  <meta name="theme-color" content="#111111">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════ RESET ════════ */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:#222;background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    ul,ol{list-style:none}
+    img{display:block;max-width:100%;height:auto}
+    button{cursor:pointer;border:none;background:none;font:inherit}
+    input,select{font:inherit}
+
+    /* ════════ VARIABLES ════════ */
+    :root{
+      --black:#111;--white:#fff;--bg:#fafafa;
+      --gray-50:#f7f7f7;--gray-100:#f0f0f0;--gray-200:#e5e5e5;--gray-300:#d4d4d4;
+      --gray-500:#737373;--gray-700:#404040;--gray-900:#171717;
+      --gold:#B8860B;--gold-light:#D4A843;
+      --red:#DC2626;--green:#16a34a;
+      --serif:'Playfair Display',serif;
+      --sans:'Inter',sans-serif;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:0 4px 12px rgba(0,0,0,.08);
+      --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+      --radius:6px;
+      --header-h:56px;
+    }
+    @media(min-width:768px){:root{--header-h:64px}}
+
+    /* ════════ UTILITIES ════════ */
+    .container{max-width:1320px;margin:0 auto;padding:0 16px}
+    @media(min-width:768px){.container{padding:0 24px}}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    /* ════════ ANNOUNCEMENT BAR ════════ */
+    .announce{background:var(--black);color:var(--white);text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.04em}
+    .announce a{color:var(--gold-light);text-decoration:underline}
+
+    /* ════════ HEADER ════════ */
+    .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200);height:var(--header-h)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:100%}
+    .header-left{display:flex;align-items:center;gap:12px}
+    .hamburger{display:flex;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:.3s}
+    @media(min-width:1024px){.hamburger{display:none}}
+    .logo{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--black)}
+    @media(min-width:768px){.logo{font-size:28px}}
+    .header-right{display:flex;align-items:center;gap:4px}
+    .h-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--black);position:relative;border-radius:50%;transition:.15s}
+    .h-icon:hover{background:var(--gray-100)}
+    .h-icon svg{width:20px;height:20px}
+    .cart-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+
+    /* Desktop Nav */
+    .desk-nav{display:none}
+    @media(min-width:1024px){
+      .desk-nav{display:flex;align-items:center;gap:28px}
+      .desk-nav a{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-700);padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+      .desk-nav a:hover{color:var(--black);border-color:var(--gold)}
+    }
+
+    /* ════════ HERO ════════ */
+    .hero{position:relative;background:#0c0c0c;overflow:hidden;min-height:520px;display:flex;align-items:center}
+    @media(min-width:768px){.hero{min-height:640px}}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.45}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 60%,transparent 100%)}
+    .hero-content{position:relative;z-index:2;max-width:560px;color:var(--white);padding:48px 0}
+    .hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);border:1px solid var(--gold);padding:4px 14px;border-radius:2px;margin-bottom:20px}
+    .hero h1{font-family:var(--serif);font-size:2.5rem;font-weight:700;line-height:1.1;margin-bottom:16px}
+    @media(min-width:768px){.hero h1{font-size:3.5rem}}
+    .hero p{font-size:15px;color:#b0b0b0;margin-bottom:28px;max-width:440px;line-height:1.7}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:var(--radius);padding:14px 28px;transition:all .25s}
+    .btn-gold{background:var(--gold);color:var(--white)}
+    .btn-gold:hover{background:var(--gold-light);box-shadow:var(--shadow-md)}
+    .btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.4)}
+    .btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+    .btn-dark{background:var(--black);color:var(--white);width:100%}
+    .btn-dark:hover{background:#222}
+
+    /* ════════ BRAND LOGOS MARQUEE ════════ */
+    .brands{background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:20px 0;overflow:hidden}
+    .brands-track{display:flex;gap:48px;align-items:center;animation:marquee 30s linear infinite;width:max-content}
+    .brands-track span{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gray-300);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;user-select:none}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* ════════ CATEGORY CARDS ════════ */
+    .categories{padding:48px 0}
+    @media(min-width:768px){.categories{padding:64px 0}}
+    .section-head{text-align:center;margin-bottom:32px}
+    .section-head h2{font-family:var(--serif);font-size:1.75rem;font-weight:700;margin-bottom:8px}
+    @media(min-width:768px){.section-head h2{font-size:2rem}}
+    .section-head p{color:var(--gray-500);font-size:14px}
+    .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:768px){.cat-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+    .cat-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1;cursor:pointer}
+    .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .cat-card:hover img{transform:scale(1.06)}
+    .cat-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 70%);display:flex;align-items:flex-end;padding:16px}
+    .cat-card-overlay span{color:var(--white);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+
+    /* ════════ PRODUCT GRID ════════ */
+    .products{padding:48px 0;background:var(--bg)}
+    @media(min-width:768px){.products{padding:64px 0}}
+    .p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:768px){.p-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+    @media(min-width:1024px){.p-grid{grid-template-columns:repeat(4,1fr)}}
+
+    /* Product Card — Azzam Style */
+    .p-card{background:var(--white);border-radius:var(--radius);overflow:hidden;position:relative;transition:box-shadow .25s,transform .25s}
+    .p-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+    .p-card-badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:3}
+    .p-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em}
+    .p-badge-sale{background:var(--red);color:var(--white)}
+    .p-badge-new{background:var(--black);color:var(--white)}
+    .p-wishlist{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;transition:.2s;cursor:pointer}
+    .p-wishlist:hover{background:var(--white);box-shadow:var(--shadow-sm)}
+    .p-wishlist.active svg{fill:var(--red);stroke:var(--red)}
+    .p-img-wrap{aspect-ratio:1;background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+    .p-img-wrap img{max-height:100%;object-fit:contain;transition:transform .3s}
+    .p-card:hover .p-img-wrap img{transform:scale(1.04)}
+    .p-body{padding:14px 16px 16px}
+    .p-brand{font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+    .p-title{font-size:14px;font-weight:600;color:var(--gray-900);line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .p-price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .p-price{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--black)}
+    .p-price-old{font-size:13px;color:var(--gray-500);text-decoration:line-through}
+    .p-price-save{font-size:11px;font-weight:700;color:var(--red)}
+    .p-add{width:100%;padding:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--gray-200);border-radius:var(--radius);color:var(--gray-700);transition:.2s;background:transparent}
+    .p-add:hover{border-color:var(--black);color:var(--black);background:var(--gray-50)}
+
+    /* ════════ TRUST BANNER ════════ */
+    .trust{padding:40px 0;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);background:var(--white)}
+    .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;text-align:center}
+    @media(min-width:768px){.trust-grid{grid-template-columns:repeat(4,1fr)}}
+    .trust-item svg{margin:0 auto 8px;color:var(--gold)}
+    .trust-item h4{font-size:13px;font-weight:700;margin-bottom:4px}
+    .trust-item p{font-size:12px;color:var(--gray-500)}
+
+    /* ════════ NEWSLETTER ════════ */
+    .newsletter{padding:56px 0;background:var(--black);color:var(--white);text-align:center}
+    .newsletter h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:8px}
+    .newsletter p{color:#888;font-size:14px;margin-bottom:24px}
+    .nl-form{max-width:440px;margin:0 auto;display:flex;gap:8px}
+    .nl-form input{flex:1;padding:12px 16px;border:1px solid #333;border-radius:var(--radius);background:#1a1a1a;color:var(--white);font-size:14px}
+    .nl-form input::placeholder{color:#555}
+    .nl-form button{padding:12px 24px;background:var(--gold);color:var(--white);border-radius:var(--radius);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+
+    /* ════════ FOOTER ════════ */
+    .footer{background:#0a0a0a;color:#999;padding:48px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:32px}
+    @media(min-width:768px){.footer-grid{grid-template-columns:repeat(4,1fr)}}
+    .footer h4{color:var(--white);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+    .footer ul li{margin-bottom:8px}
+    .footer ul li a{font-size:13px;color:#888;transition:.15s}
+    .footer ul li a:hover{color:var(--white)}
+    .footer-bottom{border-top:1px solid #222;padding-top:24px;text-align:center;font-size:12px}
+
+    /* ════════ CART DRAWER ════════ */
+    .drawer{position:fixed;inset:0;z-index:200;display:none}
+    .drawer.active{display:block}
+    .drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+    .drawer-panel{position:absolute;top:0;right:0;bottom:0;width:92%;max-width:400px;background:var(--white);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slideR .3s}
+    @keyframes slideR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--gray-200)}
+    .drawer-head h3{font-family:var(--serif);font-size:18px}
+    .drawer-body{flex:1;overflow-y:auto;padding:20px}
+    .drawer-foot{padding:20px;border-top:1px solid var(--gray-200)}
+    .drawer-total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:16px}
+    .cart-line{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-100)}
+    .cart-line img{width:64px;height:64px;object-fit:contain;background:var(--gray-50);border-radius:4px}
+    .cart-line-info{flex:1}
+    .cart-line-name{font-weight:600;font-size:13px;margin-bottom:2px}
+    .cart-line-brand{font-size:11px;color:var(--gray-500)}
+    .cart-line-price{font-weight:700;font-size:14px;margin-top:4px}
+    .cart-line-remove{font-size:11px;color:var(--red);cursor:pointer;margin-top:4px}
+
+    /* ════════ MOBILE MENU DRAWER ════════ */
+    .menu-drawer{position:fixed;inset:0;z-index:200;display:none}
+    .menu-drawer.active{display:block}
+    .menu-panel{position:absolute;top:0;left:0;bottom:0;width:85%;max-width:340px;background:var(--white);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slideL .3s}
+    @keyframes slideL{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+    .menu-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--gray-200)}
+    .menu-body{flex:1;overflow-y:auto;padding:8px 0}
+    .menu-body a{display:block;padding:14px 20px;font-size:15px;font-weight:500;color:var(--gray-700);border-bottom:1px solid var(--gray-100)}
+    .menu-body a:hover{background:var(--gray-50);color:var(--black)}
+
+    /* ════════ ANIMATIONS ════════ */
+    .fade-in{animation:fadeUp .6s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announce">🔥 FREE SHIPPING on orders over $300 — <a href="#">Shop Now</a></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="#" class="logo">ZEUS</a>
+      </div>
+      <nav class="desk-nav">
+        <a href="#">New Arrivals</a>
+        <a href="#">Timepieces</a>
+        <a href="#">Luxury</a>
+        <a href="#">Best Selling</a>
+        <a href="#">Accessories</a>
+      </nav>
+      <div class="header-right">
+        <button class="h-icon" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="h-icon" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+        </button>
+        <button class="h-icon" aria-label="Cart" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-dot" id="cartDot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"><img src="watch-hero.jpg" alt="Premium Luxury Watch"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content fade-in">
+        <span class="hero-tag">✦ Premium Collection</span>
+        <h1>Timeless<br>Elegance</h1>
+        <p>Discover our curated selection of authentic luxury timepieces. Every watch tells a story of precision, craftsmanship, and style.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-gold">Shop Collection</a>
+          <a href="#" class="btn btn-outline">New Arrivals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Marquee -->
+  <div class="brands">
+    <div class="brands-track">
+      <span>Rolex</span><span>Omega</span><span>Seiko</span><span>Casio</span><span>Tissot</span><span>Hamilton</span><span>Tudor</span><span>Longines</span><span>Cartier</span><span>G-Shock</span><span>Orient</span><span>Swatch</span>
+      <span>Rolex</span><span>Omega</span><span>Seiko</span><span>Casio</span><span>Tissot</span><span>Hamilton</span><span>Tudor</span><span>Longines</span><span>Cartier</span><span>G-Shock</span><span>Orient</span><span>Swatch</span>
+    </div>
+  </div>
+
+  <!-- Category Cards -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop by Category</h2>
+        <p>Find the perfect timepiece for every occasion</p>
+      </div>
+      <div class="cat-grid">
+        <a href="#" class="cat-card fade-in delay-1">
+          <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&auto=format&fit=crop&q=80" alt="Automatic">
+          <div class="cat-card-overlay"><span>Automatic</span></div>
+        </a>
+        <a href="#" class="cat-card fade-in delay-2">
+          <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=500&auto=format&fit=crop&q=80" alt="Chronograph">
+          <div class="cat-card-overlay"><span>Chronograph</span></div>
+        </a>
+        <a href="#" class="cat-card fade-in delay-3">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=500&auto=format&fit=crop&q=80" alt="Luxury">
+          <div class="cat-card-overlay"><span>Luxury</span></div>
+        </a>
+        <a href="#" class="cat-card fade-in delay-4">
+          <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500&auto=format&fit=crop&q=80" alt="Digital">
+          <div class="cat-card-overlay"><span>Digital &amp; Smart</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Timepieces</h2>
+        <p>Handpicked watches from the world's finest brands</p>
+      </div>
+      <div class="p-grid">
+
+        <!-- Card 1 — User's Own Watch -->
+        <article class="p-card fade-in">
+          <div class="p-card-badges"><span class="p-badge p-badge-new">NEW</span></div>
+          <button class="p-wishlist" onclick="toggleWish(this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+          </button>
+          <div class="p-img-wrap">
+            <a href="product-preview.html">
+              <img src="watch-hero.jpg" alt="GMT-Master II Batman">
+            </a>
+          </div>
+          <div class="p-body">
+            <div class="p-brand">Rolex</div>
+            <a href="product-preview.html">
+              <h3 class="p-title">GMT-Master II "Batman" Jubilee</h3>
+            </a>
+            <div class="p-price-row">
+              <span class="p-price">$14,850.00</span>
+            </div>
+            <button class="p-add" onclick="addToCart('GMT-Master II Batman', 'Rolex', 14850, 'watch-hero.jpg')">Add to Cart</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="p-card fade-in delay-1">
+          <div class="p-card-badges"><span class="p-badge p-badge-sale">-15%</span></div>
+          <button class="p-wishlist" onclick="toggleWish(this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+          </button>
+          <div class="p-img-wrap">
+            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=80" alt="Speedmaster Moonwatch">
+          </div>
+          <div class="p-body">
+            <div class="p-brand">Omega</div>
+            <h3 class="p-title">Speedmaster Moonwatch Professional</h3>
+            <div class="p-price-row">
+              <span class="p-price">$6,350.00</span>
+              <span class="p-price-old">$7,500.00</span>
+              <span class="p-price-save">Save 15%</span>
+            </div>
+            <button class="p-add" onclick="addToCart('Speedmaster Moonwatch', 'Omega', 6350, 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=80')">Add to Cart</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="p-card fade-in delay-2">
+          <button class="p-wishlist" onclick="toggleWish(this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+          </button>
+          <div class="p-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=500&auto=format&fit=crop&q=80" alt="Seiko Presage">
+          </div>
+          <div class="p-body">
+            <div class="p-brand">Seiko</div>
+            <h3 class="p-title">Presage Cocktail Time SRPB43</h3>
+            <div class="p-price-row">
+              <span class="p-price">$425.00</span>
+            </div>
+            <button class="p-add" onclick="addToCart('Presage Cocktail Time', 'Seiko', 425, 'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=500&auto=format&fit=crop&q=80')">Add to Cart</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="p-card fade-in delay-3">
+          <div class="p-card-badges"><span class="p-badge p-badge-new">NEW</span></div>
+          <button class="p-wishlist" onclick="toggleWish(this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+          </button>
+          <div class="p-img-wrap">
+            <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=80" alt="G-Shock GA-2100">
+          </div>
+          <div class="p-body">
+            <div class="p-brand">G-Shock</div>
+            <h3 class="p-title">GA-B2100 CasiOak Carbon Core</h3>
+            <div class="p-price-row">
+              <span class="p-price">$240.00</span>
+            </div>
+            <button class="p-add" onclick="addToCart('GA-B2100 CasiOak', 'G-Shock', 240, 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=80')">Add to Cart</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges -->
+  <section class="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h4>100% Authentic</h4>
+          <p>Certified genuine watches</p>
+        </div>
+        <div class="trust-item">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <h4>Free Shipping</h4>
+          <p>On orders over $300</p>
+        </div>
+        <div class="trust-item">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <h4>Warranty Included</h4>
+          <p>Full manufacturer warranty</p>
+        </div>
+        <div class="trust-item">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <h4>Best Prices</h4>
+          <p>Price match guarantee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Join the ZEUS Club</h2>
+      <p>Subscribe for exclusive drops, early access, and member-only discounts.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="Your email address">
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ZEUS Watches</h4>
+          <p style="font-size:13px;line-height:1.7">Premium timepieces curated for the discerning collector. Authenticity guaranteed on every piece.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Best Selling</a></li>
+            <li><a href="#">Luxury</a></li>
+            <li><a href="#">Automatic</a></li>
+            <li><a href="#">Chronograph</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Warranty</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ZEUS Watches. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-bg" onclick="toggleCart()"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Your Cart</h3>
+        <button onclick="toggleCart()" style="font-size:24px;color:#666">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartBody">
+        <p style="text-align:center;color:#999;padding:48px 0">Your cart is empty</p>
+      </div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Subtotal</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn-dark" onclick="alert('Proceeding to Checkout!')">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="drawer-bg" onclick="toggleMenu()"></div>
+    <div class="menu-panel">
+      <div class="menu-head">
+        <span style="font-family:var(--serif);font-size:20px;font-weight:700">ZEUS</span>
+        <button onclick="toggleMenu()" style="font-size:24px;color:#666">&times;</button>
+      </div>
+      <div class="menu-body">
+        <a href="#">New Arrivals</a>
+        <a href="#">Timepieces</a>
+        <a href="#">Luxury</a>
+        <a href="#">Best Selling</a>
+        <a href="#">Accessories</a>
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Cart Logic */
+    let cart = [];
+
+    function addToCart(name, brand, price, img) {
+      cart.push({ name, brand, price, img });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function removeItem(i) {
+      cart.splice(i, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const body = document.getElementById('cartBody');
+      const dot = document.getElementById('cartDot');
+      dot.style.display = cart.length > 0 ? 'block' : 'none';
+
+      if (cart.length === 0) {
+        body.innerHTML = '<p style="text-align:center;color:#999;padding:48px 0">Your cart is empty</p>';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      let html = '';
+      cart.forEach((item, i) => {
+        total += item.price;
+        html += `
+          <div class="cart-line">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="cart-line-info">
+              <div class="cart-line-name">${item.name}</div>
+              <div class="cart-line-brand">${item.brand}</div>
+              <div class="cart-line-price">$${item.price.toLocaleString('en-US', {minimumFractionDigits:2})}</div>
+              <div class="cart-line-remove" onclick="removeItem(${i})">Remove</div>
+            </div>
+          </div>`;
+      });
+      body.innerHTML = html;
+      document.getElementById('cartTotal').textContent = '$' + total.toLocaleString('en-US', {minimumFractionDigits:2});
+    }
+
+    function toggleCart(forceOpen) {
+      const d = document.getElementById('cartDrawer');
+      if (forceOpen) { d.classList.add('active'); document.body.style.overflow='hidden'; }
+      else { d.classList.toggle('active'); document.body.style.overflow = d.classList.contains('active') ? 'hidden' : ''; }
+    }
+
+    function toggleMenu() {
+      const d = document.getElementById('menuDrawer');
+      d.classList.toggle('active');
+      document.body.style.overflow = d.classList.contains('active') ? 'hidden' : '';
+    }
+
+    function toggleWish(btn) {
+      btn.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

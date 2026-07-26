@@ -1,0 +1,165 @@
+{{ 'facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+<facet-filters-form class="facets-wrapper">
+  <form id="FacetFiltersForm" class="facets__form">
+    
+    <!-- Active Filters Chips -->
+    {%- assign active_filters = false -%}
+    {%- for filter in collection.filters -%}
+      {%- if filter.active_values.size > 0 -%}
+        {%- assign active_filters = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if active_filters -%}
+      <div class="active-facets active-facets-mobile">
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <a href="{{ value.url_to_remove }}" class="active-facets__button btn btn--secondary btn--sm">
+              {{ value.label | escape }}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+        <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="active-facets__button active-facets__button--clear btn btn--ghost btn--sm">
+          {{ 'collections.general.clear_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+
+    <!-- Main Filters & Sort Container (Becomes a Bottom Sheet on Mobile) -->
+    <div class="facets-container" id="FacetsContainer">
+      <div class="facets-container__overlay" data-close-facets></div>
+      
+      <div class="facets-container__inner">
+        <div class="facets-container__header">
+          <h2 class="facets-container__title">{{ 'collections.general.filter' | t }} & {{ 'collections.general.sort' | t }}</h2>
+          <button type="button" class="facets-container__close" data-close-facets aria-label="Close filters">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="facets-container__content">
+          <!-- Sorting -->
+          {%- if section.settings.show_sort -%}
+            <div class="facet-group">
+              <label class="facet-group__label" for="SortBy">{{ 'collections.general.sort' | t }}</label>
+              <div class="facet-group__select-wrapper">
+                <select name="sort_by" id="SortBy" class="facet-group__select">
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected="selected"{% endif %}>
+                      {{ option.name }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <svg class="facet-group__select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- Filters -->
+          {%- if section.settings.show_filters -%}
+            {%- for filter in collection.filters -%}
+              <details class="facet-group facet-group--accordion" open>
+                <summary class="facet-group__summary">
+                  <span class="facet-group__label">{{ filter.label | escape }}</span>
+                  <svg class="facet-group__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </summary>
+                
+                <div class="facet-group__content">
+                  {%- case filter.type -%}
+                    {%- when 'list' -%}
+                      <ul class="facet-list" role="list">
+                        {%- for value in filter.values -%}
+                          <li class="facet-list__item">
+                            <label class="facet-checkbox">
+                              <input type="checkbox"
+                                name="{{ value.param_name }}"
+                                value="{{ value.value }}"
+                                {% if value.active %}checked{% endif %}
+                                {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                              >
+                              <span class="facet-checkbox__ui"></span>
+                              <span class="facet-checkbox__label">{{ value.label | escape }} ({{ value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    
+                    {%- when 'price_range' -%}
+                      <div class="facet-price">
+                        <div class="facet-price__field">
+                          <span class="facet-price__currency">{{ cart.currency.symbol }}</span>
+                          <input type="number"
+                            name="{{ filter.min_value.param_name }}"
+                            id="Filter-{{ filter.label }}-{{ forloop.index }}"
+                            {%- if filter.min_value.value -%}
+                              value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                            {%- endif -%}
+                            type="number"
+                            placeholder="0"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          >
+                        </div>
+                        <span class="facet-price__separator">to</span>
+                        <div class="facet-price__field">
+                          <span class="facet-price__currency">{{ cart.currency.symbol }}</span>
+                          <input type="number"
+                            name="{{ filter.max_value.param_name }}"
+                            id="Filter-{{ filter.label }}-{{ forloop.index }}"
+                            {%- if filter.max_value.value -%}
+                              value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                            {%- endif -%}
+                            type="number"
+                            placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          >
+                        </div>
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </details>
+            {%- endfor -%}
+          {%- endif -%}
+          
+          <!-- Keep pagination param if present -->
+          {%- if paginate.current_page > 1 -%}
+            <input type="hidden" name="page" value="{{ paginate.current_page }}">
+          {%- endif -%}
+        </div>
+        
+        <!-- Mobile Bottom Sheet Footer Actions -->
+        <div class="facets-container__footer">
+          <button type="submit" class="btn btn--primary" style="width: 100%;">Show Results</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</facet-filters-form>
+
+<!-- Mobile Sticky Filter Toggle Button -->
+<div class="facets-mobile-toggle">
+  <button type="button" class="btn btn--primary" id="FacetsMobileBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+    </svg>
+    Filter & Sort
+    {%- if active_filters -%}
+      <span class="facets-mobile-toggle__badge"></span>
+    {%- endif -%}
+  </button>
+</div>

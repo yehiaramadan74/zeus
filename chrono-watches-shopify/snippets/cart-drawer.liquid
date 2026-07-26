@@ -1,0 +1,66 @@
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+<cart-drawer class="drawer cart-drawer" id="CartDrawer" aria-hidden="true">
+  <div class="drawer__overlay" tabindex="-1" data-close-drawer></div>
+  <div class="drawer__inner" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+    
+    <div class="drawer__header">
+      <h2 class="drawer__heading">{{ 'cart.general.title' | t }}</h2>
+      <button class="drawer__close" type="button" data-close-drawer aria-label="Close cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__content" id="CartDrawerContent">
+      <!-- AJAX cart items will be injected here -->
+      <div class="drawer__empty-state text-center">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy-300)" stroke-width="1.5" style="margin-bottom: var(--space-4);">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <p class="drawer__empty-text">{{ 'cart.general.empty' | t }}</p>
+        <button type="button" class="btn btn--primary" data-close-drawer style="margin-top: var(--space-6);">Continue Shopping</button>
+      </div>
+    </div>
+
+    <div class="drawer__footer">
+      <div class="drawer__subtotal flex justify-between">
+        <span class="font-bold">Subtotal</span>
+        <span class="font-bold" id="CartDrawerSubtotal">{{ cart.total_price | money }}</span>
+      </div>
+      <p class="label-micro" style="margin-bottom: var(--space-4); color: var(--color-gray-500);">Shipping & taxes calculated at checkout.</p>
+      
+      <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm">
+        <button type="submit" class="btn btn--primary" name="checkout" style="width: 100%;">
+          Checkout
+        </button>
+      </form>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="drawer__loader">
+      <div class="spinner"></div>
+    </div>
+  </div>
+</cart-drawer>
+
+<!-- Sticky Add To Cart Bar (For PDP - Step 8) -->
+<sticky-atc class="sticky-atc" aria-hidden="true">
+  <div class="container sticky-atc__inner">
+    <div class="sticky-atc__product-info">
+      <img src="" alt="" class="sticky-atc__img" id="StickyAtcImage" width="40" height="40">
+      <div class="sticky-atc__text">
+        <h4 class="sticky-atc__title" id="StickyAtcTitle">Product Title</h4>
+        <span class="sticky-atc__price price" id="StickyAtcPrice">$0.00</span>
+      </div>
+    </div>
+    <div class="sticky-atc__action">
+      <button type="button" class="btn btn--primary" id="StickyAtcButton">Add to Cart</button>
+    </div>
+  </div>
+</sticky-atc>

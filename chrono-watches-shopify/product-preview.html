@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>GMT-Master II "Batman" Jubilee | ZEUS Watches</title>
+  <meta name="theme-color" content="#111111">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════ RESET & BASE STYLES ════════ */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:#222;background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    ul,ol{list-style:none}
+    img{display:block;max-width:100%;height:auto}
+    button{cursor:pointer;border:none;background:none;font:inherit}
+
+    :root{
+      --black:#111;--white:#fff;--bg:#fafafa;
+      --gray-50:#f7f7f7;--gray-100:#f0f0f0;--gray-200:#e5e5e5;--gray-300:#d4d4d4;
+      --gray-500:#737373;--gray-700:#404040;--gray-900:#171717;
+      --gold:#B8860B;--gold-light:#D4A843;
+      --red:#DC2626;
+      --serif:'Playfair Display',serif;
+      --sans:'Inter',sans-serif;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:0 4px 12px rgba(0,0,0,.08);
+      --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+      --radius:6px;
+      --header-h:56px;
+    }
+    @media(min-width:768px){:root{--header-h:64px}}
+
+    .container{max-width:1320px;margin:0 auto;padding:0 16px}
+    @media(min-width:768px){.container{padding:0 24px}}
+
+    /* ════════ HEADER (Copied from preview) ════════ */
+    .announce{background:var(--black);color:var(--white);text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.04em}
+    .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200);height:var(--header-h)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:100%}
+    .header-left{display:flex;align-items:center;gap:12px}
+    .hamburger{display:flex;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:.3s}
+    @media(min-width:1024px){.hamburger{display:none}}
+    .logo{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--black)}
+    @media(min-width:768px){.logo{font-size:28px}}
+    .desk-nav{display:none}
+    @media(min-width:1024px){
+      .desk-nav{display:flex;align-items:center;gap:28px}
+      .desk-nav a{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-700);padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+      .desk-nav a:hover{color:var(--black);border-color:var(--gold)}
+    }
+    .header-right{display:flex;align-items:center;gap:4px}
+    .h-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--black);position:relative;border-radius:50%;transition:.15s}
+    .h-icon:hover{background:var(--gray-100)}
+    .h-icon svg{width:20px;height:20px}
+    .cart-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+
+    /* ════════ PRODUCT DETAIL SECTION ════════ */
+    .product-detail{padding:32px 0 64px}
+    @media(min-width:1024px){.product-detail{padding:48px 0 96px}}
+    
+    .breadcrumb{font-size:12px;color:var(--gray-500);margin-bottom:24px}
+    .breadcrumb a{color:var(--black);font-weight:500;transition:.2s}
+    .breadcrumb a:hover{color:var(--gold)}
+
+    .p-layout{display:grid;grid-template-columns:1fr;gap:32px}
+    @media(min-width:1024px){.p-layout{grid-template-columns:1fr 1fr;gap:64px}}
+
+    /* Gallery */
+    .p-gallery{position:relative}
+    @media(min-width:1024px){.p-gallery{position:sticky;top:calc(var(--header-h) + 32px)}}
+    .p-gallery-main{background:var(--gray-50);border-radius:var(--radius);overflow:hidden;margin-bottom:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+    .p-gallery-main img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+    
+    .p-gallery-thumbs{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+    .p-gallery-thumbs::-webkit-scrollbar{display:none}
+    .p-thumb{width:80px;height:80px;border-radius:var(--radius);background:var(--gray-50);overflow:hidden;flex-shrink:0;cursor:pointer;border:2px solid transparent;transition:.2s}
+    .p-thumb img{width:100%;height:100%;object-fit:cover}
+    .p-thumb.active{border-color:var(--black)}
+
+    /* Info */
+    .p-info{display:flex;flex-direction:column}
+    .p-brand{font-size:13px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+    .p-title{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.2;margin-bottom:16px}
+    @media(min-width:768px){.p-title{font-size:2.5rem}}
+    
+    .p-price-wrap{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+    .p-price{font-family:var(--serif);font-size:1.75rem;font-weight:700;color:var(--black)}
+    .p-stock{font-size:12px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:6px}
+    .p-stock::before{content:"";display:block;width:8px;height:8px;background:var(--green);border-radius:50%}
+
+    .p-desc{font-size:15px;color:var(--gray-700);line-height:1.7;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--gray-200)}
+
+    .p-specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+    .spec-item{display:flex;flex-direction:column}
+    .spec-label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px}
+    .spec-val{font-size:14px;font-weight:500;color:var(--black)}
+
+    .p-actions{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+    .btn-add{width:100%;background:var(--black);color:var(--white);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:18px;border-radius:var(--radius);transition:.25s}
+    .btn-add:hover{background:#222;box-shadow:var(--shadow-md)}
+    .btn-wish{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--white);color:var(--gray-700);border:1.5px solid var(--gray-200);font-size:13px;font-weight:600;padding:14px;border-radius:var(--radius);transition:.2s}
+    .btn-wish:hover{background:var(--gray-50);border-color:var(--gray-300)}
+    .btn-wish svg{width:16px;height:16px}
+
+    /* ════════ FOOTER & CART (Copied from preview) ════════ */
+    .footer{background:#0a0a0a;color:#999;padding:48px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:32px}
+    @media(min-width:768px){.footer-grid{grid-template-columns:repeat(4,1fr)}}
+    .footer h4{color:var(--white);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+    .footer ul li{margin-bottom:8px}
+    .footer ul li a{font-size:13px;color:#888;transition:.15s}
+    .footer ul li a:hover{color:var(--white)}
+    .footer-bottom{border-top:1px solid #222;padding-top:24px;text-align:center;font-size:12px}
+
+    .drawer{position:fixed;inset:0;z-index:200;display:none}
+    .drawer.active{display:block}
+    .drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+    .drawer-panel{position:absolute;top:0;right:0;bottom:0;width:92%;max-width:400px;background:var(--white);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slideR .3s}
+    @keyframes slideR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--gray-200)}
+    .drawer-head h3{font-family:var(--serif);font-size:18px}
+    .drawer-body{flex:1;overflow-y:auto;padding:20px}
+    .drawer-foot{padding:20px;border-top:1px solid var(--gray-200)}
+    .drawer-total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:16px}
+    .cart-line{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-100)}
+    .cart-line img{width:64px;height:64px;object-fit:cover;background:var(--gray-50);border-radius:4px}
+    .cart-line-info{flex:1}
+    .cart-line-name{font-weight:600;font-size:13px;margin-bottom:2px}
+    .cart-line-brand{font-size:11px;color:var(--gray-500)}
+    .cart-line-price{font-weight:700;font-size:14px;margin-top:4px}
+    .cart-line-remove{font-size:11px;color:var(--red);cursor:pointer;margin-top:4px}
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announce">🔥 FREE SHIPPING on orders over $300 — <a href="preview.html">Shop Now</a></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="preview.html" class="logo">ZEUS</a>
+      </div>
+      <nav class="desk-nav">
+        <a href="preview.html">New Arrivals</a>
+        <a href="preview.html">Timepieces</a>
+        <a href="preview.html">Luxury</a>
+      </nav>
+      <div class="header-right">
+        <button class="h-icon" aria-label="Cart" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-dot" id="cartDot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Detail -->
+  <section class="product-detail">
+    <div class="container">
+      
+      <div class="breadcrumb">
+        <a href="preview.html">Home</a> &nbsp;/&nbsp; <a href="preview.html">Rolex</a> &nbsp;/&nbsp; GMT-Master II
+      </div>
+
+      <div class="p-layout">
+        
+        <!-- Gallery -->
+        <div class="p-gallery">
+          <div class="p-gallery-main">
+            <img src="watch-hero.jpg" id="mainImage" alt="Rolex GMT-Master II">
+          </div>
+          <div class="p-gallery-thumbs">
+            <button class="p-thumb active" onclick="swapImage('watch-hero.jpg', this)">
+              <img src="watch-hero.jpg" alt="Rolex GMT-Master II">
+            </button>
+            <button class="p-thumb" onclick="swapImage('watch-hero-2.jpg', this)">
+              <img src="watch-hero-2.jpg" alt="Rolex GMT-Master II Angle 2">
+            </button>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="p-info">
+          <div class="p-brand">Rolex</div>
+          <h1 class="p-title">GMT-Master II "Batman" Jubilee</h1>
+          
+          <div class="p-price-wrap">
+            <div class="p-price">$14,850.00</div>
+            <div class="p-stock">In Stock — Ships Tomorrow</div>
+          </div>
+
+          <div class="p-desc">
+            The Rolex GMT-Master II is designed to show the time in two different time zones simultaneously during intercontinental flights. This model features a two-color Cerachrom bezel insert in blue and black ceramic, often referred to by collectors as the "Batman". Combined with the five-piece link Jubilee bracelet, it represents the pinnacle of luxury travel watches.
+          </div>
+
+          <div class="p-specs">
+            <div class="spec-item"><span class="spec-label">Reference</span><span class="spec-val">126710BLNR</span></div>
+            <div class="spec-item"><span class="spec-label">Case Size</span><span class="spec-val">40 mm</span></div>
+            <div class="spec-item"><span class="spec-label">Material</span><span class="spec-val">Oystersteel</span></div>
+            <div class="spec-item"><span class="spec-label">Crystal</span><span class="spec-val">Scratch-resistant Sapphire</span></div>
+            <div class="spec-item"><span class="spec-label">Water Resistance</span><span class="spec-val">100m / 330ft</span></div>
+            <div class="spec-item"><span class="spec-label">Movement</span><span class="spec-val">Calibre 3285, Manufacture Rolex</span></div>
+          </div>
+
+          <div class="p-actions">
+            <button class="btn-add" onclick="addToCart('GMT-Master II Batman', 'Rolex', 14850, 'watch-hero.jpg')">Add to Cart</button>
+            <button class="btn-wish" onclick="alert('Added to wishlist!')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+              Add to Wishlist
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ZEUS Watches</h4>
+          <p style="font-size:13px;line-height:1.7">Premium timepieces curated for the discerning collector. Authenticity guaranteed on every piece.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="preview.html">New Arrivals</a></li>
+            <li><a href="preview.html">Best Selling</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ZEUS Watches. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-bg" onclick="toggleCart()"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Your Cart</h3>
+        <button onclick="toggleCart()" style="font-size:24px;color:#666">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartBody">
+        <p style="text-align:center;color:#999;padding:48px 0">Your cart is empty</p>
+      </div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Subtotal</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn-add" style="border:none;" onclick="alert('Proceeding to Checkout!')">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Image Gallery Logic */
+    function swapImage(src, btn) {
+      document.getElementById('mainImage').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('mainImage').src = src;
+        document.getElementById('mainImage').style.opacity = '1';
+      }, 150);
+      
+      document.querySelectorAll('.p-thumb').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* Cart Logic */
+    let cart = [];
+
+    function addToCart(name, brand, price, img) {
+      cart.push({ name, brand, price, img });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function removeItem(i) {
+      cart.splice(i, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const body = document.getElementById('cartBody');
+      const dot = document.getElementById('cartDot');
+      dot.style.display = cart.length > 0 ? 'block' : 'none';
+
+      if (cart.length === 0) {
+        body.innerHTML = '<p style="text-align:center;color:#999;padding:48px 0">Your cart is empty</p>';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      let html = '';
+      cart.forEach((item, i) => {
+        total += item.price;
+        html += `
+          <div class="cart-line">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="cart-line-info">
+              <div class="cart-line-name">${item.name}</div>
+              <div class="cart-line-brand">${item.brand}</div>
+              <div class="cart-line-price">$${item.price.toLocaleString('en-US', {minimumFractionDigits:2})}</div>
+              <div class="cart-line-remove" onclick="removeItem(${i})">Remove</div>
+            </div>
+          </div>`;
+      });
+      body.innerHTML = html;
+      document.getElementById('cartTotal').textContent = '$' + total.toLocaleString('en-US', {minimumFractionDigits:2});
+    }
+
+    function toggleCart(forceOpen) {
+      const d = document.getElementById('cartDrawer');
+      if (forceOpen) { d.classList.add('active'); document.body.style.overflow='hidden'; }
+      else { d.classList.toggle('active'); document.body.style.overflow = d.classList.contains('active') ? 'hidden' : ''; }
+    }
+  </script>
+</body>
+</html>

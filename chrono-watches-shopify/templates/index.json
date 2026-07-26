@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "subheading": "NEW ARRIVALS",
+            "heading": "Precision & Performance",
+            "text": "<p>Discover the latest models engineered for durability.</p>",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left"
+          }
+        },
+        "brand_1": {
+          "type": "brand_logo",
+          "settings": {
+            "title": "G-SHOCK",
+            "link": "shopify://collections/all"
+          }
+        },
+        "brand_2": {
+          "type": "brand_logo",
+          "settings": {
+            "title": "EDIFICE",
+            "link": "shopify://collections/all"
+          }
+        },
+        "brand_3": {
+          "type": "brand_logo",
+          "settings": {
+            "title": "PRO TREK",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "brand_1",
+        "brand_2",
+        "brand_3"
+      ]
+    },
+    "featured-collection": {
+      "type": "collection-grid",
+      "settings": {
+        "title": "Our Timepieces",
+        "collection": "",
+        "products_per_page": 8
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-collection"
+  ]
+}

@@ -1,0 +1,140 @@
+{{ 'header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
+
+<sticky-header class="header-wrapper">
+  <header class="header container">
+    <!-- Hamburger Menu (Mobile) -->
+    <button type="button" class="header__icon header__icon--menu" aria-controls="MobileNavDrawer" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 320 | image_tag: 
+          class: 'header__logo-image',
+          width: settings.logo_width,
+          alt: settings.logo.alt | default: shop.name | escape
+        }}
+      {%- else -%}
+        <span class="header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <!-- Desktop Navigation (hidden on mobile) -->
+    <nav class="header__inline-menu">
+      <ul class="list-menu list-menu--inline" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" class="header__menu-item {% if link.active %}header__menu-item--active{% endif %}">
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <!-- Right Icons (Search, Cart) -->
+    <div class="header__icons">
+      <button type="button" class="header__icon header__icon--search" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="visually-hidden">Cart</span>
+        {%- if cart.item_count > 0 -%}
+          <div class="cart-count-bubble">
+            <span aria-hidden="true">{{ cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+  </header>
+</sticky-header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="MobileNavDrawer" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer__overlay"></div>
+  <div class="mobile-drawer__inner">
+    <div class="mobile-drawer__header">
+      <span class="mobile-drawer__title">Menu</span>
+      <button type="button" class="mobile-drawer__close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-drawer__content">
+      <ul class="mobile-drawer__menu" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" class="mobile-drawer__link {% if link.active %}mobile-drawer__link--active{% endif %}">
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div id="SearchModal" class="search-modal" aria-hidden="true">
+  <div class="search-modal__overlay"></div>
+  <div class="search-modal__inner">
+    <div class="search-modal__header">
+      <button type="button" class="search-modal__close" aria-label="Close search">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form action="{{ routes.search_url }}" method="get" class="search-modal__form">
+      <div class="search-modal__input-wrapper">
+        <input type="search" name="q" placeholder="Search watches..." class="search-modal__input" autofocus>
+        <button type="submit" class="search-modal__submit">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+      <input type="hidden" name="type" value="product">
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "default": true,
+      "label": "Enable sticky header"
+    }
+  ]
+}
+{% endschema %}

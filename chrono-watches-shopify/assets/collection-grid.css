@@ -1,0 +1,110 @@
+/* ── Collection Layout (Grid & Sidebar) ── */
+.collection-grid__header {
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+
+.collection-grid__title {
+  margin-bottom: var(--space-2);
+}
+
+.collection-grid__description {
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.collection-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.collection-main {
+  flex: 1;
+}
+
+/* Sidebar placeholder (Desktop) */
+.collection-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .collection-layout--has-sidebar {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+  
+  .collection-sidebar {
+    display: block;
+    width: 280px;
+    flex-shrink: 0;
+  }
+  
+  .collection-sidebar__inner {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* ── Dynamic Grid Columns ── */
+/* Base (Mobile defaults to 2) */
+.grid--1-col-mobile {
+  grid-template-columns: 1fr;
+}
+
+.grid--2-col-mobile {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Tablet override */
+@media (min-width: 768px) {
+  .grid--1-col-mobile,
+  .grid--2-col-mobile {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop override based on setting */
+@media (min-width: 1024px) {
+  .grid--3-col-desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grid--4-col-desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Empty State ── */
+.collection-empty {
+  padding: var(--space-16) 0;
+  color: var(--color-text-muted);
+}
+
+/* ── Pagination ── */
+.pagination {
+  margin-top: var(--space-12);
+  display: flex;
+  justify-content: center;
+}
+
+.pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pagination__item {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2);
+}
+
+.pagination__item--current {
+  pointer-events: none;
+}

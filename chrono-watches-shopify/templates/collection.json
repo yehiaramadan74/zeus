@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "collection-grid",
+      "settings": {
+        "products_per_page": 12,
+        "show_filters": true,
+        "show_sort": true
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid"
+  ]
+}

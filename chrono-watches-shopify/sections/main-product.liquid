@@ -1,0 +1,206 @@
+{{ 'main-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'main-product.js' | asset_url }}" defer="defer"></script>
+
+<section class="section main-product" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+  <div class="container main-product__container">
+    
+    <!-- 1. Product Media Gallery (Mobile: Scroll Snap, Desktop: Sticky Grid) -->
+    <div class="main-product__media-wrapper">
+      <div class="product-gallery">
+        <div class="product-gallery__track">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              <div class="product-gallery__item" data-media-id="{{ media.id }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    <img src="{{ media | image_url: width: 1200 }}" 
+                         alt="{{ media.alt | escape }}" 
+                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                         class="product-gallery__img">
+                  {%- else -%}
+                    {{ media | media_tag }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="product-gallery__item">
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-gallery__img' }}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <!-- Mobile dots indicator -->
+          <div class="product-gallery__dots">
+            {%- for media in product.media -%}
+              <span class="product-gallery__dot {% if forloop.first %}is-active{% endif %}"></span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- 2. Product Information & Buy Blocks -->
+    <div class="main-product__info-wrapper">
+      <div class="main-product__info-inner">
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+        
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            
+            {%- when 'text' -%}
+              <p class="product-info__text label-micro" {{ block.shopify_attributes }}>
+                {{ block.settings.text }}
+              </p>
+
+            {%- when 'title' -%}
+              <h1 class="product-info__title" {{ block.shopify_attributes }}>
+                {{ product.title | escape }}
+              </h1>
+
+            {%- when 'price' -%}
+              <div class="product-info__price-container" id="price-{{ section.id }}" {{ block.shopify_attributes }}>
+                {%- if current_variant.compare_at_price > current_variant.price -%}
+                  <span class="visually-hidden">Regular price</span>
+                  <s class="price--compare price--large">{{ current_variant.compare_at_price | money }}</s>
+                  <span class="visually-hidden">Sale price</span>
+                  <span class="price price--sale price--large">{{ current_variant.price | money }}</span>
+                  <span class="badge badge--sale" style="margin-left: var(--space-2);">Sale</span>
+                {%- else -%}
+                  <span class="visually-hidden">Regular price</span>
+                  <span class="price price--large">{{ current_variant.price | money }}</span>
+                {%- endif -%}
+                <p class="label-micro" style="margin-top: var(--space-2); color: var(--color-gray-500);">Taxes included. Shipping calculated at checkout.</p>
+              </div>
+
+            {%- when 'variant_picker' -%}
+              {%- unless product.has_only_default_variant -%}
+                <variant-selects class="product-info__variants" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+                  {%- for option in product.options_with_values -%}
+                    <fieldset class="variant-fieldset">
+                      <legend class="variant-fieldset__legend">{{ option.name }}</legend>
+                      <div class="variant-fieldset__options">
+                        {%- for value in option.values -%}
+                          <label class="variant-radio">
+                            <input type="radio" 
+                                   name="{{ option.name }}" 
+                                   value="{{ value | escape }}"
+                                   form="product-form-{{ section.id }}"
+                                   {% if option.selected_value == value %}checked{% endif %}
+                            >
+                            <span class="variant-radio__ui">{{ value }}</span>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                  <script type="application/json">
+                    {{ product.variants | json }}
+                  </script>
+                </variant-selects>
+              {%- endunless -%}
+
+            {%- when 'buy_buttons' -%}
+              <div class="product-info__buy-buttons" {{ block.shopify_attributes }}>
+                <product-form class="product-form">
+                  <div class="product-form__error-message-wrapper" role="alert" hidden>
+                    <span class="product-form__error-message"></span>
+                  </div>
+                  
+                  <form method="post" action="/cart/add" id="product-form-{{ section.id }}" accept-charset="UTF-8" class="form" enctype="multipart/form-data">
+                    <input type="hidden" name="form_type" value="product">
+                    <input type="hidden" name="utf8" value="✓">
+                    <input type="hidden" name="id" value="{{ current_variant.id }}">
+                    
+                    <!-- Main Buy Button (Observed by Sticky ATC) -->
+                    <button type="submit" name="add" class="btn btn--primary product-form__submit"
+                      {% if current_variant.available == false %}disabled{% endif %}
+                      style="width: 100%; min-height: 56px; font-size: var(--text-md);"
+                    >
+                      <span>
+                        {%- if current_variant.available -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+                    
+                    <!-- Update Sticky ATC State -->
+                    <script>
+                      document.addEventListener('DOMContentLoaded', () => {
+                        const stickyImg = document.getElementById('StickyAtcImage');
+                        const stickyTitle = document.getElementById('StickyAtcTitle');
+                        const stickyPrice = document.getElementById('StickyAtcPrice');
+                        
+                        if (stickyImg) stickyImg.src = "{{ product.featured_media | image_url: width: 100 }}";
+                        if (stickyTitle) stickyTitle.textContent = "{{ product.title | escape }}";
+                        if (stickyPrice) stickyPrice.textContent = "{{ current_variant.price | money }}";
+                      });
+                    </script>
+                  </form>
+                </product-form>
+              </div>
+
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="product-info__description" {{ block.shopify_attributes }}>
+                  {{ product.description }}
+                </div>
+              {%- endif -%}
+
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "tag": "section",
+  "class": "section-main-product",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Text block",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant Picker",
+      "limit": 1
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy Buttons",
+      "limit": 1
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}

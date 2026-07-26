@@ -1,0 +1,137 @@
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Usage:
+    {% render 'product-card', product: product, show_specs: true, show_secondary_image: true, lazy_load: true %}
+
+  Variables:
+    - product              {Object}  : Shopify product object
+    - show_specs           {Boolean} : Show specs strip (default: true)
+    - show_secondary_image {Boolean} : Show secondary image on hover (default: true)
+    - lazy_load            {Boolean} : Use lazy loading for images (default: true)
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign image_class = 'product-card__image' -%}
+{%- if lazy_load != false -%}
+  {%- assign lazy = 'lazy' -%}
+{%- else -%}
+  {%- assign lazy = 'eager' -%}
+{%- endif -%}
+
+{%- assign show_secondary_image = show_secondary_image | default: true -%}
+{%- assign show_specs = show_specs | default: true -%}
+
+<article class="product-card {% if !current_variant.available %}product-card--sold-out{% endif %}" data-product-id="{{ product.id }}">
+  <!-- Badges -->
+  <div class="product-card__badges">
+    {%- if !current_variant.available -%}
+      <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif current_variant.compare_at_price > current_variant.price -%}
+      <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+    {%- endif -%}
+    
+    {%- for tag in product.tags -%}
+      {%- if tag contains 'badge:' -%}
+        <span class="badge badge--premium">{{ tag | split: ':' | last }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <!-- Wishlist -->
+  <button type="button" class="product-card__wishlist" aria-label="Add to wishlist">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/>
+    </svg>
+  </button>
+
+  <!-- Image -->
+  <a href="{{ product.url | within: collection }}" class="product-card__image-link" tabindex="-1">
+    <div class="product-card__image-wrapper">
+      {%- if product.featured_media -%}
+        <img src="{{ product.featured_media | image_url: width: 600 }}" 
+             alt="{{ product.featured_media.alt | escape }}"
+             loading="{{ lazy }}"
+             class="{{ image_class }} product-card__image--primary">
+             
+        {%- if product.media[1] != nil and show_secondary_image -%}
+          <img src="{{ product.media[1] | image_url: width: 600 }}" 
+               alt="{{ product.media[1].alt | escape }}"
+               loading="lazy"
+               class="{{ image_class }} product-card__image--secondary">
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-card__image' }}
+      {%- endif -%}
+    </div>
+  </a>
+
+  <!-- Details -->
+  <div class="product-card__info">
+    <div class="product-card__vendor label-micro">{{ product.vendor | default: shop.name }}</div>
+    <a href="{{ product.url | within: collection }}" class="product-card__title-link">
+      <h3 class="product-card__title">{{ product.title | default: 'Example Watch Model' }}</h3>
+    </a>
+
+    <!-- Specs Strip -->
+    {%- if show_specs -%}
+      <div class="product-card__specs">
+        {%- assign spec_count = 0 -%}
+        {%- for tag in product.tags -%}
+          {%- if tag contains 'spec:' and spec_count < 3 -%}
+            <span class="product-card__spec-item">{{ tag | split: ':' | last }}</span>
+            {%- assign spec_count = spec_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        
+        {%- if spec_count == 0 -%}
+           <!-- Fallback placeholder specs for empty state preview -->
+           <span class="product-card__spec-item">200M Water Resistance</span>
+           <span class="product-card__spec-item">Shock Resistant</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Pricing -->
+    <div class="product-card__price">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <span class="visually-hidden">Regular price</span>
+        <s class="price--compare">{{ current_variant.compare_at_price | money }}</s>
+        <span class="visually-hidden">Sale price</span>
+        <span class="price price--sale">{{ current_variant.price | money }}</span>
+      {%- else -%}
+        <span class="visually-hidden">Regular price</span>
+        <span class="price">{{ current_variant.price | money | default: '$199.00' }}</span>
+      {%- endif -%}
+    </div>
+
+    <!-- Quick Add -->
+    <div class="product-card__quick-add">
+      {%- if product == empty -%}
+        <!-- Empty state for theme editor -->
+        <button type="button" class="btn btn--secondary product-card__btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-cart">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span>Quick Add</span>
+        </button>
+      {%- elsif current_variant.available -%}
+        <form method="post" action="/cart/add" class="product-card__form">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <button type="submit" class="btn btn--secondary product-card__btn" aria-label="Add to Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-cart">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            <span>Quick Add</span>
+          </button>
+        </form>
+      {%- else -%}
+        <button type="button" class="btn btn--ghost product-card__btn" disabled>{{ 'products.product.sold_out' | t }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
